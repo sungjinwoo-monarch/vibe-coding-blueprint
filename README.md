@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![Level](https://img.shields.io/badge/Level-Beginner--Friendly-orange.svg)
-![Vibe](https://img.shields.io/badge/Design-Desi--Maximalism-pink.svg)
+
 
 **Vibe Coding Blueprint** is a world-class educational resource designed for non-technical founders, students, and creators. It bridges the gap between "having an idea" and "launching a production-ready website" using the power of Generative AI.
 
