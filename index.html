@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding God-Mode Blueprint | Istab Maibam</title>
+    
+    <!-- Indian Maximalism Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@400;600;800;900&family=Bungee&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Saffron, Rani Pink, Emerald, Marigold */
+            --saffron: #FF9933;
+            --marigold: #FFD700;
+            --rani-pink: #FF007F;
+            --emerald: #00843D;
+            --royal-purple: #4B0082;
+            --turquoise: #40E0D0;
+            --black: #000000;
+            --white: #FFFFFF;
+            --off-white: #FFF9F0;
+            
+            --border: 4px solid var(--black);
+            --shadow: 8px 8px 0px var(--black);
+            --shadow-sm: 4px 4px 0px var(--black);
+        }
+
+        /* --- Global Reset --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        
+        html { scroll-behavior: smooth; }
+
+        body { 
+            background-color: var(--off-white);
+            background-image: radial-gradient(var(--marigold) 1px, transparent 1px);
+            background-size: 25px 25px;
+            font-family: 'Poppins', sans-serif; 
+            color: var(--black); 
+            line-height: 1.5; 
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        h1, h2, h3, h4 { 
+            font-family: 'Yatra One', cursive; 
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        /* --- Layout Container --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background: var(--saffron);
+            border-bottom: var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 0;
+            box-shadow: 0 6px 0 var(--black);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.5rem; color: white; text-shadow: 2px 2px 0 var(--black); }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: var(--royal-purple);
+            border-bottom: var(--border);
+            padding: 80px 20px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 10vw, 7rem);
+            color: var(--marigold);
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 0px var(--rani-pink);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2.5vw, 1.6rem);
+            font-weight: 600;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--turquoise);
+        }
+
+        /* --- Step Cards --- */
+        .step-section {
+            padding: 80px 0;
+        }
+
+        .desi-card {
+            background: var(--white);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: clamp(20px, 5vw, 40px);
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .badge {
+            background: var(--marigold);
+            border: var(--border);
+            padding: 5px 15px;
+            font-family: 'Yatra One', cursive;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 20px;
+            transform: rotate(-2deg);
+            font-size: 1.1rem;
+        }
+
+        /* --- Buttons --- */
+        .nb-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--rani-pink);
+            color: var(--white);
+            border: var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 16px 32px;
+            font-family: 'Bungee', cursive;
+            font-size: 1.2rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.1s;
+            text-align: center;
+        }
+
+        .nb-btn:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0px var(--black); }
+        .nb-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
+        /* --- Tool Grid --- */
+        .tool-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .tool-link {
+            background: var(--turquoise);
+            border: 2px solid var(--black);
+            padding: 8px 16px;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--black);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: 0.1s;
+        }
+
+        .tool-link:hover { background: var(--rani-pink); color: white; transform: translateY(-2px); }
+
+        /* --- Code Blocks --- */
+        .code-container {
+            background: var(--black);
+            color: var(--green);
+            padding: 30px 20px 20px;
+            border: var(--border);
+            box-shadow: 6px 6px 0px var(--emerald);
+            font-family: 'Courier New', monospace;
+            position: relative;
+            margin: 25px 0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            font-size: 1rem;
+            color: var(--marigold);
+        }
+
+        .copy-trigger {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--emerald);
+            color: white;
+            border: 2px solid #000;
+            padding: 4px 12px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            z-index: 5;
+        }
+
+        /* --- Deployment List --- */
+        .deploy-step {
+            border-left: 6px solid var(--saffron);
+            background: var(--white);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--black);
+            box-shadow: 4px 4px 0px var(--black);
+        }
+
+        /* --- Sticky Footer Mobile --- */
+        .mobile-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--marigold);
+            border-top: var(--border);
+            padding: 15px 20px;
+            z-index: 2000;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- Toast Notification --- */
+        #toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--emerald);
+            color: white;
+            border: var(--border);
+            padding: 15px 30px;
+            font-weight: 900;
+            display: none;
+            z-index: 3000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* --- Media Queries --- */
+        @media (max-width: 768px) {
+            .mobile-bar { display: flex; }
+            .nav-inner .nb-btn { display: none; }
+            .hero { padding: 60px 10px; }
+            .section-title { font-size: 2.5rem; }
+            .desi-card { padding: 25px 15px; }
+            .nb-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast">GOD-PROMPT COPIED! 🚀🇮🇳</div>
+
+    <nav>
+        <div class="container nav-inner">
+            <div class="logo"><b>VIBE</b> CODING</div>
+            <a href="#cta" class="nb-btn" style="padding: 10px 20px; font-size: 0.9rem; background: var(--emerald);">START BUILDING</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="badge">Professional Roadmap</div>
+            <h1>BANAO APNI WEBSITE</h1>
+            <p>From Idea Logic to Global Deployment. No Coding Experience Required. Only Your Vision.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#roadmap" class="nb-btn">Explore Roadmap</a>
+                <a href="https://app.emergent.sh/register?ref=ista409251" target="_blank" class="nb-btn" style="background: var(--white); color: black;">Start Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" id="roadmap">
+        
+        <div class="step-section">
+            
+            <!-- STEP 1: ARCHITECTURE -->
+            <div class="desi-card" style="border-color: var(--saffron);">
+                <div class="badge">STEP 01: ARCHITECTURE</div>
+                <h2>Idea Logic & TRD</h2>
+                <p style="margin-top: 15px; font-weight: 600;">Logic is king. Define your Technical Requirement Document (TRD) so AI knows exactly what to build.</p>
+                <div class="tool-links">
+                    <a href="https://claude.ai" target="_blank" class="tool-link">Claude 3.5 Sonnet</a>
+                    <a href="https://chatgpt.com" target="_blank" class="tool-link">ChatGPT-4o</a>
+                </div>
+                <div class="code-container">
+                    <div class="copy-trigger" onclick="copyText('p1')">COPY</div>
+                    <code id="p1">
+Act as a Senior Product Manager. I have an idea for [YOUR IDEA]. 
+Conduct a thorough analysis. Output a Technical Requirement Document (TRD) covering:
+1. Core Logic & Features.
+2. User Experience Flow.
+3. Component Hierarchy.
+Make it detailed so an AI can build it flawlessly.</code>
+                </div>
+            </div>
+
+            <!-- STEP 2: DESIGN -->
+            <div class="desi-card" style="border-color: var(--rani-pink);">
+                <div class="badge">STEP 02: SHRINGAR</div>
+                <h2>Design & God-Copy</h2>
+                <p style="margin-top: 15px; font-weight: 600;">Use Stitch AI for component hierarchy and Paso frameworks for high-conversion copy.</p>
+                <div class="tool-links">
+                    <a href="https://www.stitch.is" target="_blank" class="tool-link">Stitch AI</a>
+                    <a href="https://www.realtimecolors.com" target="_blank" class="tool-link">Realtime Colors</a>
+                    <a href="https://www.fontshare.com" target="_blank" class="tool-link">Fontshare</a>
+                </div>
+                <div class="code-container">
+                    <div class="copy-trigger" onclick="copyText('p2')">COPY</div>
+                    <code id="p2">
+Act as a UI/UX Designer. 
+Using Stitch AI principles, design a landing page for my TRD.
+Define a 60-30-10 color palette. 
+Write persuasive copy using the Problem-Agitation-Solution (PAS) framework.</code>
+                </div>
+            </div>
+
+            <!-- STEP 3: EXECUTION -->
+            <div class="desi-card" style="background: var(--emerald); color: white;">
+                <div class="badge" style="background: var(--white); color: var(--black);">STEP 03: KARIGARI</div>
+                <h2 style="color: white;">The Build (Execution)</h2>
+                <p style="margin-top: 15px; font-weight: 600;">Feed your plans into the ultimate vibe-coding environments.</p>
+                <div class="tool-links">
+                    <a href="https://app.emergent.sh/register?ref=ista409251" target="_blank" class="tool-link">Emergent.sh (Best)</a>
+                    <a href="https://cursor.com" target="_blank" class="tool-link">Cursor Editor</a>
+                    <a href="https://aistudio.google.com" target="_blank" class="tool-link">Google AI Studio</a>
+                    <a href="https://antigravity.ai" target="_blank" class="tool-link">AntiGravity</a>
+                    <a href="https://claude.ai" target="_blank" class="tool-link">Claude Code</a>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.9rem; background: rgba(0,0,0,0.2); padding: 15px; border: 1px dashed white;">Recommendation: Use <b>Emergent.sh</b> for an all-in-one build & host experience.</p>
+            </div>
+
+            <!-- STEP 4: ASSETS -->
+            <div class="desi-card" style="border-color: var(--turquoise);">
+                <div class="badge">STEP 04: TASVEER</div>
+                <h2>High-End Assets</h2>
+                <p style="margin-top: 15px; font-weight: 600;">Create premium visuals to match your professional code.</p>
+                <div class="tool-links">
+                    <a href="https://nano-banana.com" target="_blank" class="tool-link">Nano Banana</a>
+                    <a href="https://chatgpt.com" target="_blank" class="tool-link">ChatGPT</a>
+                    <a href="https://midjourney.com" target="_blank" class="tool-link">Midjourney</a>
+                </div>
+                <div class="code-container">
+                    <div class="copy-trigger" onclick="copyText('p4')">COPY</div>
+                    <code id="p4">
+/imagine prompt: Ultra-minimalist hero photography for [NICHE] brand, cinematic lighting, shot on 35mm lens, 8k resolution, plenty of whitespace for UI overlay --ar 16:9</code>
+                </div>
+            </div>
+
+            <!-- STEP 5: DEPLOYMENT -->
+            <div class="desi-card" style="border-color: var(--royal-purple);">
+                <div class="badge" style="background: var(--royal-purple); color: white;">STEP 05: UDHAAN</div>
+                <h2>Deployment: Going Live</h2>
+                <p style="margin-top: 15px; font-weight: 600;">Deployment is the process of putting your code on a global server for free.</p>
+                
+                <div style="margin-top: 30px;">
+                    <div class="deploy-step">
+                        <h4>1. Emergent.sh (1-Click)</h4>
+                        <p>Simply finish your build and hit <b>'Deploy'</b>. It provides a live link immediately. Best for beginners.</p>
+                    </div>
+                    <div class="deploy-step" style="border-color: var(--rani-pink);">
+                        <h4>2. Netlify (Drag & Drop)</h4>
+                        <p>Download your project folder, go to <a href="https://netlify.com" target="_blank">Netlify</a>, and drag the folder into the site upload box.</p>
+                    </div>
+                    <div class="deploy-step" style="border-color: var(--emerald);">
+                        <h4>3. Vercel (Pro Standard)</h4>
+                        <p>Upload your code to <a href="https://github.com" target="_blank">GitHub</a> and connect it to Vercel for fast, edge-hosted performance.</p>
+                    </div>
+                </div>
+
+                <div class="code-container" style="background: #1a1a1a; border-color: var(--orange);">
+                    <div class="copy-trigger" onclick="copyText('p5')" style="background: var(--orange); color: white;">FIX PROMPT</div>
+                    <code id="p5">
+I am deploying a React project to Vercel/Netlify. 
+I am getting this build error: [PASTE ERROR]. 
+Fix the configuration and provide the corrected code to launch.</code>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Final CTA -->
+    <section id="cta" class="hero" style="background: var(--marigold); border-top: var(--border);">
+        <div class="container">
+            <h2 style="font-size: clamp(2rem, 8vw, 6rem); color: var(--rani-pink); text-shadow: 4px 4px 0px var(--black);">DERI MAT KARO!</h2>
+            <p style="color: var(--black); margin-bottom: 40px;">Launch your professional production website in the next 15 minutes.</p>
+            <a href="https://app.emergent.sh/register?ref=ista409251" target="_blank" class="nb-btn" style="background: var(--emerald); font-size: 1.8rem; padding: 25px 50px;">BUILD MY WEBSITE NOW</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 100px 20px; background: var(--black); color: var(--white); border-top: 10px double var(--marigold);">
+        <h2 style="font-size: 3.5rem; color: var(--marigold);">ISTAB MAIBAM</h2>
+        <p style="margin: 20px 0; font-weight: 700; color: var(--turquoise);">AI Strategist & Developer</p>
+        <div style="margin-top: 40px; border: 2px dashed var(--marigold); padding: 20px; display: inline-block;">
+            <p style="font-weight: 600; margin-bottom: 10px;">For Queries or Professional Suggestions:</p>
+            <a href="mailto:istabahamad@gmail.com" style="color: var(--rani-pink); font-weight: 900; font-size: 1.5rem; text-decoration: underline;">istabahamad@gmail.com</a>
+        </div>
+        <p style="margin-top: 60px; font-size: 14px; opacity: 0.5;">© 2026 Vibe Coding Blueprint. Built for the Beginners.</p>
+    </footer>
+
+    <!-- Mobile Sticky -->
+    <div class="mobile-bar">
+        <div style="font-family: 'Yatra One'; font-size: 1.5rem; font-weight: 900;">FREE GUIDE</div>
+        <a href="https://app.emergent.sh/register?ref=ista409251" target="_blank" class="nb-btn" style="padding: 10px 20px; font-size: 1rem; margin: 0; background: var(--rani-pink);">START</a>
+    </div>
+
+    <script>
+        /**
+         * Enhanced Copy Function
+         */
+        function copyText(id) {
+            const element = document.getElementById(id);
+            const textToCopy = element.innerText;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy)
+                    .then(() => showToast())
+                    .catch(err => fallbackCopy(textToCopy));
+            } else {
+                fallbackCopy(textToCopy);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            textArea.style.top = "0";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2500);
+        }
+    </script>
+</body>
+</html>
